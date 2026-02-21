@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NutriLink Pitch Deck - Slide 12</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&amp;family=Sora:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+        :root {
+            --color-forest-green: #0B5D43;
+            --color-dark-evergreen: #094734;
+            --color-slate-navy: #0F2A3D;
+            --color-light-mist: #E7EEF2;
+            --color-soft-gray: #F4F6F8;
+            --color-charcoal: #333333;
+            --color-muted-gray: #6B7280;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            font-family: 'Manrope', sans-serif;
+            background-color: var(--color-slate-navy);
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        /* Full Bleed Background */
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+            /* Using a high-quality community image */
+            /* Animation for subtle movement */
+            animation: slowZoom 20s infinite alternate;
+        }
+        @keyframes slowZoom {
+            from { transform: scale(1.0); }
+            to { transform: scale(1.05); }
+        }
+        
+        /* Gradient Overlay */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 42, 61, 0.85); /* Slate Navy base */
+            z-index: 1;
+            /* Add depth with mix-blend-mode if supported, otherwise fallback is solid color */
+        }
+        .overlay-gradient {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            /* Create a radial focus effect */
+            background: radial-gradient(circle at center, rgba(11, 93, 67, 0.6) 0%, rgba(15, 42, 61, 0.95) 80%);
+        }
+
+        /* Central Content */
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 900px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .logo-mark {
+            font-size: 48px;
+            color: var(--color-forest-green);
+            background: white;
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 40px;
+            box-shadow: 0 0 30px rgba(11, 93, 67, 0.4);
+        }
+
+        .vision-statement {
+            font-family: 'Sora', sans-serif;
+            font-size: 72px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .highlight-word {
+            color: #4ADE80; /* Brighter green for contrast on dark bg */
+            position: relative;
+            display: inline-block;
+        }
+
+        .cta-container {
+            margin-top: 40px;
+            padding: 30px 50px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+        }
+
+        .cta-text {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 0;
+            color: white;
+        }
+
+        .contact-details {
+            margin-top: 60px;
+            display: flex;
+            gap: 40px;
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.7);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-top: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-item i {
+            margin-right: 10px;
+            color: #4ADE80;
+        }
+
+        /* Decorative Elements */
+        .decorative-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            z-index: 5;
+            pointer-events: none;
+        }
+        .ring-1 { width: 600px; height: 600px; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+        .ring-2 { width: 900px; height: 900px; top: 50%; left: 50%; transform: translate(-50%, -50%); border-style: dashed; opacity: 0.5; }
+
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Image -->
+<img alt="Community connection" class="hero-bg" src="https://page.gensparksite.com/slides_images/7f26420c31752f60fd506f26e726fb4b.webp"/>
+<!-- Overlays -->
+<div class="overlay"></div>
+<div class="overlay-gradient"></div>
+<!-- Decorative Rings -->
+<div class="decorative-ring ring-1"></div>
+<div class="decorative-ring ring-2"></div>
+<!-- Main Content -->
+<div class="content-wrapper">
+<!-- Logo Mark -->
+<div class="logo-mark">
+<i class="fa-solid fa-leaf"></i>
+</div>
+<!-- Vision Statement -->
+<h1 class="vision-statement">
+                Zero-hunger communities,<br/>
+<span class="highlight-word">zero-waste cities.</span>
+</h1>
+<!-- CTA Box -->
+<div class="cta-container">
+<p class="cta-text">
+                    Join our Yaoundé pilot — partner, fund, or volunteer.
+                </p>
+</div>
+<!-- Contact Info (Reiteration for Closing) -->
+<div class="contact-details">
+<div class="contact-item">
+<i class="fa-solid fa-envelope"></i>
+<span>kynmmarshall@gmail.com</span>
+</div>
+<div class="contact-item">
+<i class="fa-solid fa-phone"></i>
+<span>+237 676 093 910</span>
+</div>
+<div class="contact-item">
+<i class="fa-solid fa-globe"></i>
+<span>nutrilink.app</span>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

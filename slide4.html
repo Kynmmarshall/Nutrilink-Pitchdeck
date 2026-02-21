@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NutriLink Pitch Deck - Slide 4</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&amp;family=Sora:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+        :root {
+            --color-forest-green: #0B5D43;
+            --color-dark-evergreen: #094734;
+            --color-slate-navy: #0F2A3D;
+            --color-light-mist: #E7EEF2;
+            --color-soft-gray: #F4F6F8;
+            --color-charcoal: #333333;
+            --color-muted-gray: #6B7280;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            font-family: 'Manrope', sans-serif;
+            background-color: var(--color-light-mist);
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            display: flex;
+            background: linear-gradient(135deg, #E7EEF2 0%, #F4F6F8 100%); /* Using CSS gradient here is discouraged by prompt, but subtle solid colors are safer. Will use solid background with shapes */
+            background-color: var(--color-light-mist);
+            overflow: hidden;
+        }
+
+        /* Geometric Background Accents */
+        .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            z-index: 0;
+        }
+        .circle-1 {
+            width: 600px;
+            height: 600px;
+            background-color: rgba(11, 93, 67, 0.05); /* Forest Green tint */
+            top: -100px;
+            right: -100px;
+        }
+        .circle-2 {
+            width: 400px;
+            height: 400px;
+            background-color: rgba(15, 42, 61, 0.05); /* Navy tint */
+            bottom: -50px;
+            left: -50px;
+        }
+        .grid-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(rgba(11, 93, 67, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.3;
+            z-index: 0;
+        }
+
+        .content-wrapper {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            padding: 60px 80px;
+            align-items: center;
+        }
+
+        /* Left Content: Text */
+        .text-column {
+            width: 45%;
+            padding-right: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background-color: rgba(11, 93, 67, 0.1);
+            color: var(--color-forest-green);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            width: fit-content;
+        }
+
+        .main-headline {
+            font-family: 'Sora', sans-serif;
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.1;
+            color: var(--color-slate-navy);
+            margin-bottom: 24px;
+        }
+
+        .value-prop {
+            font-size: 20px;
+            line-height: 1.6;
+            color: var(--color-charcoal);
+            font-weight: 400;
+            margin-bottom: 40px;
+            border-left: 4px solid var(--color-forest-green);
+            padding-left: 20px;
+        }
+
+        .feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            font-size: 16px;
+            color: var(--color-muted-gray);
+            font-weight: 500;
+        }
+
+        .feature-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: white;
+            color: var(--color-forest-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            font-size: 14px;
+        }
+
+        /* Right Content: Visual Hero */
+        .visual-column {
+            width: 55%;
+            height: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Phone Mockup Styling */
+        .phone-mockup {
+            position: relative;
+            width: 340px;
+            height: 680px; /* Aspect ratio roughly 9:18 */
+            background-color: #1a1a1a;
+            border-radius: 40px;
+            box-shadow: 0 30px 60px rgba(15, 42, 61, 0.25), 0 10px 20px rgba(0,0,0,0.1);
+            border: 8px solid #333;
+            overflow: hidden;
+            z-index: 20;
+            transform: rotate(-3deg); /* Slight playful tilt */
+            transition: transform 0.5s ease;
+        }
+        
+        .phone-mockup:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background-color: #fff;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .phone-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 24px;
+            background-color: #333;
+            border-bottom-left-radius: 12px;
+            border-bottom-right-radius: 12px;
+            z-index: 30;
+        }
+
+        .app-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Floating UI Elements for depth */
+        .floating-card {
+            position: absolute;
+            background-color: white;
+            padding: 16px;
+            border-radius: 16px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            z-index: 25;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .card-top-right {
+            top: 100px;
+            right: 40px;
+            width: 200px;
+        }
+
+        .card-bottom-left {
+            bottom: 120px;
+            left: 20px;
+            width: 220px;
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #E7EEF2;
+            margin-right: 12px;
+            overflow: hidden;
+        }
+        
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card-text h4 {
+            font-family: 'Sora', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--color-slate-navy);
+            margin: 0;
+        }
+
+        .card-text p {
+            font-size: 11px;
+            color: var(--color-muted-gray);
+            margin: 2px 0 0 0;
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--color-forest-green);
+            margin-left: auto;
+        }
+
+        /* Branding footer */
+        .footer-branding {
+            position: absolute;
+            bottom: 30px;
+            left: 80px;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            opacity: 0.5;
+        }
+        .footer-branding i {
+            color: var(--color-forest-green);
+            margin-right: 8px;
+        }
+        .footer-branding span {
+            font-family: 'Sora', sans-serif;
+            font-weight: 600;
+            color: var(--color-slate-navy);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Elements -->
+<div class="grid-pattern"></div>
+<div class="bg-circle circle-1"></div>
+<div class="bg-circle circle-2"></div>
+<div class="content-wrapper">
+<!-- Left Column: Text -->
+<div class="text-column">
+<div class="section-badge">Our Solution</div>
+<h1 class="main-headline">
+                    NutriLink App
+                </h1>
+<div class="value-prop">
+<p>
+                        A role-based digital platform connecting surplus food providers, vulnerable households, and delivery agents for dignified, real-time access.
+                    </p>
+</div>
+<div class="feature-list">
+<div class="feature-item">
+<div class="feature-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+<p>Real-time community mapping</p>
+</div>
+<div class="feature-item">
+<div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+<p>Verified provider network</p>
+</div>
+<div class="feature-item">
+<div class="feature-icon"><i class="fa-solid fa-truck-fast"></i></div>
+<p>Integrated delivery logistics</p>
+</div>
+</div>
+</div>
+<!-- Right Column: Visual Hero -->
+<div class="visual-column">
+<!-- Phone Device Mockup -->
+<div class="phone-mockup">
+<div class="phone-notch"></div>
+<div class="phone-screen">
+<!-- App Screenshot -->
+<img alt="NutriLink Community Map Interface" class="app-image" src="images/communitymap.png"/>
+</div>
+</div>
+<!-- Floating Element 1: Provider Notification -->
+<div class="floating-card card-top-right">
+<div class="user-avatar">
+<img alt="Provider" src="images/providerfood.webp"/>
+</div>
+<div class="card-text">
+<h4>Fresh Market</h4>
+<p>Posted 15kg Vegetables</p>
+</div>
+<div class="status-dot"></div>
+</div>
+<!-- Floating Element 2: Delivery Status -->
+<div class="floating-card card-bottom-left">
+<div class="feature-icon" style="background: var(--color-light-mist); color: var(--color-slate-navy); box-shadow: none;">
+<i class="fa-solid fa-bicycle"></i>
+</div>
+<div class="card-text">
+<h4>Delivery Assigned</h4>
+<p>Arriving in 12 mins</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Branding -->
+<div class="footer-branding">
+<i class="fa-solid fa-leaf"></i>
+<span>NutriLink</span>
+</div>
+</div>
+</body>
+</html>

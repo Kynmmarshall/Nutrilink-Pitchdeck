@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NutriLink Pitch Deck - Slide 10</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&amp;family=Sora:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+        :root {
+            --color-forest-green: #0B5D43;
+            --color-dark-evergreen: #094734;
+            --color-slate-navy: #0F2A3D;
+            --color-light-mist: #E7EEF2;
+            --color-soft-gray: #F4F6F8;
+            --color-charcoal: #333333;
+            --color-muted-gray: #6B7280;
+            --color-accent-gold: #F59E0B;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            font-family: 'Manrope', sans-serif;
+            background-color: var(--color-light-mist);
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 50px 80px;
+            box-sizing: border-box;
+        }
+
+        /* Header Section */
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 40px;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background-color: rgba(11, 93, 67, 0.1);
+            color: var(--color-forest-green);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .main-headline {
+            font-family: 'Sora', sans-serif;
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--color-slate-navy);
+            margin: 0;
+            line-height: 1.1;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: var(--color-muted-gray);
+            font-weight: 400;
+            max-width: 500px;
+            text-align: right;
+            margin: 0;
+        }
+
+        /* Main Content Grid */
+        .content-grid {
+            display: flex;
+            gap: 40px;
+            height: 480px;
+        }
+
+        /* Chart Section (Left - 60%) */
+        .chart-container {
+            flex: 1.6;
+            background-color: white;
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(15, 42, 61, 0.05);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .chart-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--color-charcoal);
+            margin: 0;
+        }
+
+        .chart-legend {
+            display: flex;
+            gap: 15px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            font-size: 12px;
+            color: var(--color-muted-gray);
+        }
+
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 6px;
+        }
+
+        .canvas-wrapper {
+            flex: 1;
+            position: relative;
+            width: 100%;
+        }
+
+        /* Unit Economics Section (Right - 40%) */
+        .economics-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .eco-card {
+            background-color: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(15, 42, 61, 0.03);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: transform 0.2s;
+            position: relative;
+            overflow: hidden;
+            border-left: 4px solid transparent;
+            flex: 1;
+        }
+        
+        .eco-card:hover {
+            transform: translateX(-5px);
+        }
+
+        .eco-card.primary { border-left-color: var(--color-forest-green); }
+        .eco-card.secondary { border-left-color: var(--color-slate-navy); }
+        .eco-card.accent { border-left-color: var(--color-accent-gold); }
+        .eco-card.neutral { border-left-color: var(--color-muted-gray); }
+
+        .eco-content {
+            z-index: 2;
+        }
+
+        .eco-label {
+            font-size: 13px;
+            color: var(--color-muted-gray);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 0 0 4px 0;
+        }
+
+        .eco-value {
+            font-family: 'Sora', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--color-charcoal);
+            margin: 0;
+        }
+
+        .eco-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .eco-card.primary .eco-icon { background-color: rgba(11, 93, 67, 0.1); color: var(--color-forest-green); }
+        .eco-card.secondary .eco-icon { background-color: rgba(15, 42, 61, 0.1); color: var(--color-slate-navy); }
+        .eco-card.accent .eco-icon { background-color: rgba(245, 158, 11, 0.1); color: var(--color-accent-gold); }
+        .eco-card.neutral .eco-icon { background-color: rgba(107, 114, 128, 0.1); color: var(--color-muted-gray); }
+
+        /* Background accent */
+        .bg-accent {
+            position: absolute;
+            bottom: -100px;
+            right: -50px;
+            width: 400px;
+            height: 400px;
+            background-color: rgba(11, 93, 67, 0.03);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        /* Unit Economics Header */
+        .economics-header {
+            font-family: 'Sora', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--color-charcoal);
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Accent -->
+<div class="bg-accent"></div>
+<!-- Header -->
+<div class="header-section">
+<div>
+<div class="section-badge">Financial Overview</div>
+<h1 class="main-headline">Sustainable Growth Model</h1>
+</div>
+<p class="subtitle">Conservative 3-year projection based on Yaoundé pilot data and regional expansion.</p>
+</div>
+<!-- Content Grid -->
+<div class="content-grid">
+<!-- Left: Chart -->
+<div class="chart-container">
+<div class="chart-header">
+<h3 class="chart-title">Revenue &amp; Deliveries Projection</h3>
+<div class="chart-legend">
+<div class="legend-item">
+<span class="legend-dot" style="background-color: #0B5D43;"></span>
+                            Revenue ($K)
+                        </div>
+<div class="legend-item">
+<span class="legend-dot" style="background-color: #F59E0B;"></span>
+                            Deliveries (K)
+                        </div>
+</div>
+</div>
+<div class="canvas-wrapper">
+<canvas id="financialChart"></canvas>
+</div>
+</div>
+<!-- Right: Unit Economics -->
+<div class="economics-container">
+<h3 class="economics-header">Unit Economics</h3>
+<!-- Metric 1 -->
+<div class="eco-card primary">
+<div class="eco-content">
+<p class="eco-label">Avg Order Value</p>
+<p class="eco-value">$12.50</p>
+</div>
+<div class="eco-icon">
+<i class="fa-solid fa-receipt"></i>
+</div>
+</div>
+<!-- Metric 2 -->
+<div class="eco-card neutral">
+<div class="eco-content">
+<p class="eco-label">Delivery Cost</p>
+<p class="eco-value">$3.80</p>
+</div>
+<div class="eco-icon">
+<i class="fa-solid fa-truck-fast"></i>
+</div>
+</div>
+<!-- Metric 3 -->
+<div class="eco-card secondary">
+<div class="eco-content">
+<p class="eco-label">Platform Take Rate</p>
+<p class="eco-value">15%</p>
+</div>
+<div class="eco-icon">
+<i class="fa-solid fa-percent"></i>
+</div>
+</div>
+<!-- Metric 4 -->
+<div class="eco-card accent">
+<div class="eco-content">
+<p class="eco-label">Contribution Margin</p>
+<p class="eco-value">32%</p>
+</div>
+<div class="eco-icon">
+<i class="fa-solid fa-chart-line"></i>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+        const ctx = document.getElementById('financialChart').getContext('2d');
+        
+        // Gradient for Revenue Bars
+        const gradientRevenue = ctx.createLinearGradient(0, 400, 0, 0);
+        gradientRevenue.addColorStop(0, '#094734');
+        gradientRevenue.addColorStop(1, '#0B5D43');
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Year 1', 'Year 2', 'Year 3'],
+                datasets: [
+                    {
+                        label: 'Deliveries (Thousands)',
+                        data: [15, 85, 240],
+                        type: 'line',
+                        borderColor: '#F59E0B',
+                        backgroundColor: '#F59E0B',
+                        borderWidth: 4,
+                        pointBackgroundColor: '#fff',
+                        pointBorderColor: '#F59E0B',
+                        pointBorderWidth: 3,
+                        pointRadius: 6,
+                        pointHoverRadius: 8,
+                        yAxisID: 'y1',
+                        tension: 0.4,
+                        order: 1
+                    },
+                    {
+                        label: 'Revenue ($ Thousands)',
+                        data: [120, 680, 2100],
+                        backgroundColor: '#0B5D43',
+                        borderRadius: 8,
+                        barPercentage: 0.5,
+                        yAxisID: 'y',
+                        order: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false // Custom legend used
+                    },
+                    tooltip: {
+                        backgroundColor: '#0F2A3D',
+                        titleFont: { family: 'Sora', size: 14 },
+                        bodyFont: { family: 'Manrope', size: 13 },
+                        padding: 12,
+                        cornerRadius: 8,
+                        displayColors: true
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            font: { family: 'Sora', size: 14, weight: '600' },
+                            color: '#6B7280'
+                        }
+                    },
+                    y: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        grid: {
+                            color: '#E7EEF2',
+                            borderDash: [5, 5]
+                        },
+                        ticks: {
+                            font: { family: 'Manrope', size: 12 },
+                            color: '#6B7280',
+                            callback: function(value) { return '$' + value + 'k'; }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Revenue ($)',
+                            font: { family: 'Manrope', size: 12, weight: 'bold' },
+                            color: '#0B5D43'
+                        }
+                    },
+                    y1: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            font: { family: 'Manrope', size: 12 },
+                            color: '#6B7280',
+                            callback: function(value) { return value + 'k'; }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Deliveries',
+                            font: { family: 'Manrope', size: 12, weight: 'bold' },
+                            color: '#F59E0B'
+                        }
+                    }
+                },
+                layout: {
+                    padding: {
+                        top: 20,
+                        bottom: 0
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NutriLink Pitch Deck - Slide 11 - Impact Metrics</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&amp;family=Sora:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+        :root {
+            --color-forest-green: #0B5D43;
+            --color-dark-evergreen: #094734;
+            --color-slate-navy: #0F2A3D;
+            --color-light-mist: #E7EEF2;
+            --color-soft-gray: #F4F6F8;
+            --color-charcoal: #333333;
+            --color-muted-gray: #6B7280;
+            
+            /* Official SDG Colors */
+            --sdg-2: #DDA63A;
+            --sdg-12: #BF8B2E;
+            --sdg-17: #19486A;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            font-family: 'Manrope', sans-serif;
+            background-color: var(--color-light-mist);
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            background-image: radial-gradient(circle at 90% 10%, rgba(11, 93, 67, 0.03) 0%, transparent 40%);
+        }
+        
+        /* Layout Structure */
+        .content-wrapper {
+            padding: 50px 80px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Header */
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 50px;
+        }
+        .title-group {
+            max-width: 600px;
+        }
+        .section-badge {
+            display: inline-block;
+            background-color: rgba(11, 93, 67, 0.1);
+            color: var(--color-forest-green);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        .main-headline {
+            font-family: 'Sora', sans-serif;
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--color-slate-navy);
+            line-height: 1.1;
+            margin: 0;
+        }
+        
+        /* SDG Section */
+        .sdg-section {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 60px;
+            justify-content: center;
+        }
+        
+        .sdg-card {
+            width: 280px;
+            height: 280px;
+            border-radius: 20px;
+            color: white;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .sdg-card:hover {
+            transform: translateY(-8px);
+        }
+        
+        /* SDG Specific Styles */
+        .sdg-2 { background-color: var(--sdg-2); }
+        .sdg-12 { background-color: var(--sdg-12); }
+        .sdg-17 { background-color: var(--sdg-17); }
+        
+        .sdg-number {
+            font-family: 'Sora', sans-serif;
+            font-size: 64px;
+            font-weight: 800;
+            opacity: 0.3;
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            line-height: 1;
+        }
+        
+        .sdg-icon {
+            font-size: 80px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            align-self: center;
+        }
+        
+        .sdg-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            text-transform: uppercase;
+            line-height: 1.3;
+            border-top: 2px solid rgba(255,255,255,0.3);
+            padding-top: 15px;
+        }
+        
+        /* Metrics Section */
+        .metrics-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            background-color: white;
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(15, 42, 61, 0.05);
+            border: 1px solid rgba(15, 42, 61, 0.05);
+        }
+        
+        .metric-item {
+            text-align: center;
+            border-right: 1px solid #E7EEF2;
+        }
+        
+        .metric-item:last-child {
+            border-right: none;
+        }
+        
+        .metric-value {
+            font-family: 'Sora', sans-serif;
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--color-forest-green);
+            margin: 0 0 5px 0;
+            line-height: 1;
+        }
+        
+        .metric-label {
+            font-family: 'Manrope', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-muted-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 0;
+        }
+        
+        /* Decorative Elements */
+        .bg-accent {
+            position: absolute;
+            z-index: -1;
+        }
+        
+        .accent-circle-1 {
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background-color: rgba(11, 93, 67, 0.03);
+            top: -100px;
+            right: -100px;
+        }
+        
+        .accent-dots {
+            position: absolute;
+            left: 40px;
+            bottom: 40px;
+            width: 100px;
+            height: 100px;
+            background-image: radial-gradient(var(--color-muted-gray) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.2;
+        }
+
+        /* Footer Branding */
+        .branding {
+            position: absolute;
+            bottom: 30px;
+            right: 40px;
+            display: flex;
+            align-items: center;
+            color: var(--color-slate-navy);
+            font-family: 'Sora', sans-serif;
+            font-weight: 600;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Accents -->
+<div class="bg-accent accent-circle-1"></div>
+<div class="accent-dots"></div>
+<div class="content-wrapper">
+<!-- Header -->
+<div class="header-section">
+<div class="title-group">
+<div class="section-badge">Impact Metrics</div>
+<h1 class="main-headline">Driving Measurable Change<br/>Towards Global Goals</h1>
+</div>
+</div>
+<!-- Main Visual Area: SDG Cards -->
+<div class="sdg-section">
+<!-- SDG 2 -->
+<div class="sdg-card sdg-2">
+<span class="sdg-number">02</span>
+<i class="fa-solid fa-bowl-rice sdg-icon"></i>
+<p class="sdg-title">Zero<br/>Hunger</p>
+</div>
+<!-- SDG 12 -->
+<div class="sdg-card sdg-12">
+<span class="sdg-number">12</span>
+<i class="fa-solid fa-recycle sdg-icon"></i>
+<p class="sdg-title">Responsible<br/>Consumption</p>
+</div>
+<!-- SDG 17 -->
+<div class="sdg-card sdg-17">
+<span class="sdg-number">17</span>
+<i class="fa-solid fa-handshake-simple sdg-icon"></i>
+<p class="sdg-title">Partnerships<br/>for the Goals</p>
+</div>
+</div>
+<!-- Bottom Metrics Bar -->
+<div class="metrics-container">
+<div class="metric-item">
+<p class="metric-value">15,400+</p>
+<p class="metric-label">Meals Delivered</p>
+</div>
+<div class="metric-item">
+<p class="metric-value">8,500 kg</p>
+<p class="metric-label">Waste Diverted</p>
+</div>
+<div class="metric-item">
+<p class="metric-value">21.5 t</p>
+<p class="metric-label">CO2e Avoided</p>
+</div>
+<div class="metric-item">
+<p class="metric-value">45+</p>
+<p class="metric-label">Active Partners</p>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="branding">
+<i class="fa-solid fa-leaf mr-2 text-[#0B5D43]"></i> NutriLink
+        </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NutriLink Pitch Deck - Slide 5</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&amp;family=Sora:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+        :root {
+            --color-forest-green: #0B5D43;
+            --color-dark-evergreen: #094734;
+            --color-slate-navy: #0F2A3D;
+            --color-light-mist: #E7EEF2;
+            --color-soft-gray: #F4F6F8;
+            --color-charcoal: #333333;
+            --color-muted-gray: #6B7280;
+            --color-accent-gold: #F59E0B;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            font-family: 'Manrope', sans-serif;
+            background-color: var(--color-light-mist);
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            background-image: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.8) 0%, rgba(231,238,242,1) 70%);
+        }
+        
+        /* Header Section */
+        .header-section {
+            padding: 50px 80px 20px;
+            text-align: center;
+            z-index: 10;
+        }
+        
+        .section-badge {
+            display: inline-block;
+            background-color: rgba(11, 93, 67, 0.1);
+            color: var(--color-forest-green);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        
+        .main-headline {
+            font-family: 'Sora', sans-serif;
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--color-slate-navy);
+            margin: 0;
+        }
+
+        /* Flow Diagram Container */
+        .flow-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 0 60px 40px;
+            width: 100%;
+        }
+
+        /* Steps */
+        .step-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 5;
+            transition: transform 0.3s ease;
+        }
+
+        .step-wrapper:hover {
+            transform: translateY(-5px);
+        }
+
+        .step-circle {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            position: relative;
+            background: white;
+            border: 4px solid transparent;
+        }
+
+        .step-circle::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.5), rgba(0,0,0,0.05));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .step-1 .step-circle {
+            background-color: white;
+            border-color: rgba(11, 93, 67, 0.2);
+        }
+        
+        .step-2 .step-circle {
+            width: 180px; /* Slightly larger center */
+            height: 180px;
+            background-color: var(--color-forest-green);
+            box-shadow: 0 20px 40px rgba(11, 93, 67, 0.25);
+            border: none;
+        }
+
+        .step-3 .step-circle {
+            background-color: white;
+            border-color: rgba(15, 42, 61, 0.2);
+        }
+
+        .step-icon {
+            font-size: 64px;
+        }
+
+        .step-1 .step-icon { color: var(--color-forest-green); }
+        .step-2 .step-icon { color: white; font-size: 72px; }
+        .step-3 .step-icon { color: var(--color-slate-navy); }
+
+        .step-label {
+            font-family: 'Sora', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-charcoal);
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .step-role {
+            font-family: 'Manrope', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-muted-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        /* Connectors */
+        .connector {
+            flex: 1;
+            height: 4px;
+            background-color: #CBD5E1;
+            margin: 0 20px;
+            position: relative;
+            max-width: 150px;
+            border-radius: 4px;
+            margin-bottom: 60px; /* Align with circles */
+        }
+
+        .connector::after {
+            content: '';
+            position: absolute;
+            right: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            border-left: 15px solid #CBD5E1;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+        }
+
+        /* Delivery Agent Support Lane */
+        .delivery-support {
+            position: absolute;
+            bottom: -20px; /* Adjust based on flow container padding */
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .delivery-line {
+            width: 2px;
+            height: 60px;
+            background-color: var(--color-forest-green);
+            border-left: 2px dashed var(--color-forest-green);
+            opacity: 0.6;
+        }
+
+        .delivery-node {
+            background-color: var(--color-slate-navy);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 8px 16px rgba(15, 42, 61, 0.2);
+            margin-top: -5px;
+        }
+
+        .delivery-icon {
+            font-size: 18px;
+        }
+
+        .delivery-text {
+            font-family: 'Sora', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* Animations */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(11, 93, 67, 0.3); }
+            70% { transform: scale(1); box-shadow: 0 0 0 20px rgba(11, 93, 67, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(11, 93, 67, 0); }
+        }
+
+        .step-2 .step-circle {
+            animation: pulse-ring 3s infinite;
+        }
+
+        /* Background Graphics */
+        .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            z-index: 0;
+            opacity: 0.4;
+        }
+        .bg-1 {
+            top: 150px;
+            left: 100px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(11,93,67,0.08) 0%, rgba(255,255,255,0) 70%);
+        }
+        .bg-2 {
+            bottom: 50px;
+            right: 100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(15,42,61,0.08) 0%, rgba(255,255,255,0) 70%);
+        }
+
+        .footer-branding {
+            position: absolute;
+            bottom: 30px;
+            right: 40px;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            opacity: 0.5;
+        }
+        .footer-branding i {
+            color: var(--color-forest-green);
+            margin-right: 8px;
+        }
+        .footer-branding span {
+            font-family: 'Sora', sans-serif;
+            font-weight: 600;
+            color: var(--color-slate-navy);
+            font-size: 14px;
+        }
+
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Elements -->
+<div class="bg-circle bg-1"></div>
+<div class="bg-circle bg-2"></div>
+<!-- Header -->
+<div class="header-section">
+<div class="section-badge">How It Works</div>
+<h1 class="main-headline">Seamless Food Redistribution</h1>
+</div>
+<!-- Main Flow Diagram -->
+<div class="flow-container">
+<!-- Step 1: Provider -->
+<div class="step-wrapper step-1">
+<div class="step-circle">
+<i class="fa-solid fa-store step-icon"></i>
+</div>
+<p class="step-label">Post Surplus</p>
+<span class="step-role">Provider</span>
+</div>
+<!-- Connector -->
+<div class="connector"></div>
+<!-- Step 2: Platform -->
+<div class="step-wrapper step-2">
+<div class="step-circle">
+<i class="fa-solid fa-mobile-screen-button step-icon"></i>
+</div>
+<p class="step-label" style="margin-top: 10px;">Smart Matching</p>
+<span class="step-role" style="color: var(--color-forest-green);">NutriLink Platform</span>
+<!-- Vertical Connection to Delivery -->
+<div class="delivery-support">
+<div class="delivery-line"></div>
+<div class="delivery-node">
+<i class="fa-solid fa-motorcycle delivery-icon"></i>
+<span class="delivery-text">Delivery Agent Support</span>
+</div>
+</div>
+</div>
+<!-- Connector -->
+<div class="connector"></div>
+<!-- Step 3: Beneficiary -->
+<div class="step-wrapper step-3">
+<div class="step-circle">
+<i class="fa-solid fa-hands-holding-circle step-icon"></i>
+</div>
+<p class="step-label">Food Received</p>
+<span class="step-role">Beneficiary</span>
+</div>
+</div>
+<!-- Footer Branding -->
+<div class="footer-branding">
+<i class="fa-solid fa-leaf"></i>
+<span>NutriLink</span>
+</div>
+</div>
+</body>
+</html>

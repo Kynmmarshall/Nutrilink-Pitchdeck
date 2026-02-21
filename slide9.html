@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NutriLink Pitch Deck - Slide 9</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;family=Sora:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+        :root {
+            --color-forest-green: #0B5D43;
+            --color-dark-evergreen: #094734;
+            --color-slate-navy: #0F2A3D;
+            --color-light-mist: #E7EEF2;
+            --color-soft-gray: #F4F6F8;
+            --color-charcoal: #333333;
+            --color-white: #FFFFFF;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            font-family: 'Manrope', sans-serif;
+            background-color: var(--color-light-mist);
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 60px 80px;
+            box-sizing: border-box;
+        }
+        
+        /* Background Accents */
+        .bg-accent-circle {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background-color: rgba(11, 93, 67, 0.03);
+            top: -100px;
+            right: -100px;
+            z-index: 0;
+        }
+        .bg-accent-square {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background-color: rgba(15, 42, 61, 0.03);
+            bottom: 50px;
+            left: 50px;
+            transform: rotate(15deg);
+            z-index: 0;
+        }
+
+        /* Header */
+        .header-section {
+            position: relative;
+            z-index: 10;
+            margin-bottom: 40px;
+            text-align: left;
+        }
+        .section-badge {
+            display: inline-block;
+            background-color: rgba(11, 93, 67, 0.1);
+            color: var(--color-forest-green);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        .main-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--color-slate-navy);
+            line-height: 1.1;
+        }
+
+        /* Matrix Container */
+        .matrix-container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex: 1;
+            gap: 20px;
+            align-items: stretch;
+        }
+
+        /* Column Styles */
+        .feature-col {
+            flex: 1.2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 20px;
+            padding-right: 20px;
+        }
+
+        .competitor-col {
+            flex: 1;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 20px;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .nutrilink-col {
+            flex: 1.2;
+            background-color: var(--color-white);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 20px;
+            box-shadow: 0 20px 50px rgba(11, 93, 67, 0.15);
+            border: 2px solid var(--color-forest-green);
+            position: relative;
+            overflow: hidden;
+            transform: scale(1.02); /* Slight pop */
+        }
+        
+        .nutrilink-col::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background-color: var(--color-forest-green);
+        }
+
+        /* Headers within columns */
+        .col-header {
+            text-align: center;
+            margin-bottom: 40px;
+            height: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .col-header h3 {
+            font-family: 'Sora', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--color-charcoal);
+            margin: 0;
+        }
+        .col-header p {
+            font-size: 12px;
+            color: var(--color-muted-gray);
+            margin: 5px 0 0 0;
+        }
+        .nutrilink-col .col-header h3 {
+            color: var(--color-forest-green);
+            font-size: 24px;
+        }
+
+        /* Rows */
+        .matrix-row {
+            display: flex;
+            align-items: center;
+            height: 100px; /* Fixed height for alignment */
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        
+        /* Feature Item */
+        .feature-item {
+            display: flex;
+            align-items: center;
+            height: 100%;
+            width: 100%;
+        }
+        .feature-icon-box {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            background-color: var(--color-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-size: 28px;
+            color: var(--color-slate-navy);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .feature-text h4 {
+            font-family: 'Sora', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--color-charcoal);
+            margin: 0 0 4px 0;
+        }
+        .feature-text p {
+            font-size: 14px;
+            color: var(--color-muted-gray);
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        /* Comparison Cells */
+        .comp-cell {
+            height: 100px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .comp-cell:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        /* Icons */
+        .status-icon {
+            font-size: 32px;
+        }
+        .status-cross {
+            color: #9CA3AF; /* Gray-400 */
+            font-size: 24px;
+        }
+        .status-check {
+            color: var(--color-forest-green);
+            background-color: rgba(11, 93, 67, 0.1);
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .logo-mark {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--color-forest-green);
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Elements -->
+<div class="bg-accent-circle"></div>
+<div class="bg-accent-square"></div>
+<!-- Header -->
+<div class="header-section">
+<div class="section-badge">Competitive Advantage</div>
+<h1 class="main-title">Why NutriLink Wins</h1>
+</div>
+<!-- Matrix Content -->
+<div class="matrix-container">
+<!-- Column 1: Feature Descriptions -->
+<div class="feature-col">
+<!-- Header Spacer -->
+<div class="col-header" style="align-items: flex-start; justify-content: flex-end; padding-bottom: 10px;">
+<p style="font-size: 14px; font-weight: 600; color: var(--color-muted-gray);">KEY DIFFERENTIATORS</p>
+</div>
+<!-- Feature 1 -->
+<div class="feature-item">
+<div class="feature-icon-box">
+<i class="fa-solid fa-users-viewfinder"></i>
+</div>
+<div class="feature-text">
+<h4>Role-based UX</h4>
+<p>Tailored interfaces for providers, beneficiaries, and agents.</p>
+</div>
+</div>
+<!-- Feature 2 -->
+<div class="feature-item">
+<div class="feature-icon-box">
+<i class="fa-solid fa-map-location-dot"></i>
+</div>
+<div class="feature-text">
+<h4>Real-time Logistics</h4>
+<p>Live matching &amp; smart routing to minimize spoilage.</p>
+</div>
+</div>
+<!-- Feature 3 -->
+<div class="feature-item">
+<div class="feature-icon-box">
+<i class="fa-solid fa-shield-heart"></i>
+</div>
+<div class="feature-text">
+<h4>Trust &amp; Safety</h4>
+<p>Integrated KYC, rating systems, and quality checks.</p>
+</div>
+</div>
+</div>
+<!-- Column 2: Traditional/Competitors -->
+<div class="competitor-col">
+<div class="col-header">
+<h3>Traditional</h3>
+<p>Food Banks / Classifieds</p>
+</div>
+<div class="comp-cell">
+<div class="text-center">
+<i class="fa-solid fa-xmark status-cross"></i>
+<p style="font-size: 12px; color: #9CA3AF; margin-top: 5px;">One-size-fits-all</p>
+</div>
+</div>
+<div class="comp-cell">
+<div class="text-center">
+<i class="fa-solid fa-xmark status-cross"></i>
+<p style="font-size: 12px; color: #9CA3AF; margin-top: 5px;">Manual / Static</p>
+</div>
+</div>
+<div class="comp-cell">
+<div class="text-center">
+<i class="fa-solid fa-xmark status-cross"></i>
+<p style="font-size: 12px; color: #9CA3AF; margin-top: 5px;">Limited Vetting</p>
+</div>
+</div>
+</div>
+<!-- Column 3: NutriLink (Highlighted) -->
+<div class="nutrilink-col">
+<div class="col-header">
+<div class="logo-mark">
+<i class="fa-solid fa-leaf text-2xl"></i>
+<h3>NutriLink</h3>
+</div>
+<p>The Modern Solution</p>
+</div>
+<div class="comp-cell">
+<div class="text-center">
+<div class="status-check mx-auto">
+<i class="fa-solid fa-check"></i>
+</div>
+<p style="font-size: 13px; font-weight: 700; color: var(--color-forest-green); margin-top: 8px;">Dedicated Dashboards</p>
+</div>
+</div>
+<div class="comp-cell">
+<div class="text-center">
+<div class="status-check mx-auto">
+<i class="fa-solid fa-check"></i>
+</div>
+<p style="font-size: 13px; font-weight: 700; color: var(--color-forest-green); margin-top: 8px;">Instant Matching</p>
+</div>
+</div>
+<div class="comp-cell">
+<div class="text-center">
+<div class="status-check mx-auto">
+<i class="fa-solid fa-check"></i>
+</div>
+<p style="font-size: 13px; font-weight: 700; color: var(--color-forest-green); margin-top: 8px;">Verified Community</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div style="position: absolute; bottom: 30px; right: 40px; opacity: 0.5;">
+<p style="font-size: 12px; color: var(--color-slate-navy);">NutriLink Pitch Deck | 2026</p>
+</div>
+</div>
+</body>
+</html>

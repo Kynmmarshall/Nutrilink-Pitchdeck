@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NutriLink Pitch Deck - Slide 3</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&amp;family=Sora:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+        :root {
+            --color-forest-green: #0B5D43;
+            --color-dark-evergreen: #094734;
+            --color-slate-navy: #0F2A3D;
+            --color-light-mist: #E7EEF2;
+            --color-soft-gray: #F4F6F8;
+            --color-charcoal: #333333;
+            --color-muted-gray: #6B7280;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            font-family: 'Manrope', sans-serif;
+            background-color: var(--color-light-mist);
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            background-image: url('https://page.gensparksite.com/slides_images/e96537f9d3b9263678013b78c8dfd6a5.webp'); /* Using one of the food images as subtle texture */
+            background-size: cover;
+            background-position: center;
+        }
+        /* Heavy overlay to mute the background image significantly */
+        .bg-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(231, 238, 242, 0.95); /* Light mist with high opacity */
+            z-index: 0;
+        }
+        
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+            height: 100%;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            padding: 60px 80px;
+        }
+
+        .header-section {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background-color: rgba(11, 93, 67, 0.1);
+            color: var(--color-forest-green);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .main-headline {
+            font-family: 'Sora', sans-serif;
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--color-slate-navy);
+            margin: 0;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: center; /* Vertically center */
+            flex: 1;
+            gap: 40px;
+            padding-bottom: 40px;
+        }
+
+        .stat-card {
+            flex: 1;
+            background-color: white;
+            border-radius: 24px;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(15, 42, 61, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            height: 420px; /* Fixed height for uniformity */
+            justify-content: center;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(11, 93, 67, 0.15);
+        }
+
+        /* Top colored accent bar */
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+        }
+
+        .card-1::after { background-color: #EF4444; } /* Red for Waste */
+        .card-2::after { background-color: var(--color-forest-green); } /* Green for Emissions */
+        .card-3::after { background-color: var(--color-slate-navy); } /* Navy for Hunger */
+
+        .icon-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            font-size: 40px;
+        }
+
+        .card-1 .icon-circle { background-color: rgba(239, 68, 68, 0.1); color: #EF4444; }
+        .card-2 .icon-circle { background-color: rgba(11, 93, 67, 0.1); color: var(--color-forest-green); }
+        .card-3 .icon-circle { background-color: rgba(15, 42, 61, 0.1); color: var(--color-slate-navy); }
+
+        .hero-number {
+            font-family: 'Sora', sans-serif;
+            font-size: 72px;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 16px;
+            letter-spacing: -2px;
+        }
+
+        .card-1 .hero-number { color: #EF4444; }
+        .card-2 .hero-number { color: var(--color-forest-green); }
+        .card-3 .hero-number { color: var(--color-slate-navy); }
+
+        .stat-label {
+            font-family: 'Manrope', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--color-charcoal);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-desc {
+            font-size: 16px;
+            color: var(--color-muted-gray);
+            line-height: 1.5;
+            max-width: 80%;
+        }
+
+        /* Background geometric shapes */
+        .bg-shape {
+            position: absolute;
+            z-index: 1;
+            opacity: 0.4;
+        }
+        .shape-1 {
+            top: 100px;
+            left: -50px;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background-color: rgba(11, 93, 67, 0.05);
+        }
+        .shape-2 {
+            bottom: -50px;
+            right: -50px;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background-color: rgba(15, 42, 61, 0.05);
+        }
+
+        /* Branding footer */
+        .footer-branding {
+            position: absolute;
+            bottom: 30px;
+            right: 40px;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            opacity: 0.5;
+        }
+        .footer-branding i {
+            color: var(--color-forest-green);
+            margin-right: 8px;
+        }
+        .footer-branding span {
+            font-family: 'Sora', sans-serif;
+            font-weight: 600;
+            color: var(--color-slate-navy);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Overlay -->
+<div class="bg-overlay"></div>
+<!-- Decorative Shapes -->
+<div class="bg-shape shape-1"></div>
+<div class="bg-shape shape-2"></div>
+<div class="content-wrapper">
+<!-- Header -->
+<div class="header-section">
+<div class="section-badge">Why It Matters</div>
+<h1 class="main-headline">A Global Crisis with Local Impact</h1>
+</div>
+<!-- Stats Grid -->
+<div class="stats-grid">
+<!-- Stat 1: Food Waste -->
+<div class="stat-card card-1">
+<div class="icon-circle">
+<i class="fa-solid fa-dumpster"></i>
+</div>
+<p class="hero-number">1/3</p>
+<p class="stat-label">Food Wasted</p>
+<p class="stat-desc">Of all food produced globally is lost or wasted annually.</p>
+</div>
+<!-- Stat 2: GHG Emissions -->
+<div class="stat-card card-2">
+<div class="icon-circle">
+<i class="fa-solid fa-cloud-arrow-up"></i>
+</div>
+<p class="hero-number">10%</p>
+<p class="stat-label">Global Emissions</p>
+<p class="stat-desc">Of greenhouse gases come from unconsumed food waste.</p>
+</div>
+<!-- Stat 3: Hunger -->
+<div class="stat-card card-3">
+<div class="icon-circle">
+<i class="fa-solid fa-hands-holding-circle"></i>
+</div>
+<p class="hero-number">700M+</p>
+<p class="stat-label">People Hungry</p>
+<p class="stat-desc">Face hunger daily while surplus food fills landfills.</p>
+</div>
+</div>
+</div>
+<!-- Footer Branding -->
+<div class="footer-branding">
+<i class="fa-solid fa-leaf"></i>
+<span>NutriLink</span>
+</div>
+</div>
+</body>
+</html>

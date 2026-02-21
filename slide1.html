@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NutriLink Pitch Deck - Slide 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&amp;family=Sora:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+        :root {
+            --color-forest-green: #0B5D43;
+            --color-dark-evergreen: #094734;
+            --color-slate-navy: #0F2A3D;
+            --color-light-mist: #E7EEF2;
+            --color-soft-gray: #F4F6F8;
+            --color-charcoal: #333333;
+            --color-muted-gray: #6B7280;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            font-family: 'Manrope', sans-serif;
+            background-color: var(--color-light-mist);
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .hero-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(11, 93, 67, 0.85); /* Forest Green with opacity */
+            z-index: 1;
+            /* Create a subtle angle overlay effect without gradient */
+            clip-path: polygon(0 0, 60% 0, 40% 100%, 0% 100%);
+        }
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+            height: 100%;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            padding: 60px 80px;
+        }
+        .left-content {
+            width: 45%;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+        }
+        .logo-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        .logo-icon {
+            font-size: 40px;
+            color: #fff;
+            margin-right: 15px;
+        }
+        .logo-text {
+            font-family: 'Sora', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: -0.5px;
+        }
+        .tagline-box {
+            margin-bottom: 60px;
+        }
+        .main-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 64px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: #fff;
+        }
+        .sub-tagline {
+            font-size: 20px;
+            line-height: 1.5;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.9);
+            border-left: 4px solid #fff; /* Accent line */
+            padding-left: 20px;
+        }
+        .team-info {
+            margin-top: auto;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 24px;
+        }
+        .team-member {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+        }
+        .team-member i {
+            margin-right: 10px;
+            width: 16px;
+            text-align: center;
+        }
+        .contact-info {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 16px;
+            display: flex;
+            gap: 20px;
+        }
+        .right-visual-area {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 60%;
+            height: 100%;
+            z-index: 0;
+            /* This area is visually defined by the image showing through */
+        }
+        /* Accent elements */
+        .accent-circle {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.1);
+            bottom: -100px;
+            left: -100px;
+            z-index: 2;
+        }
+        .accent-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #E7EEF2;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Full-bleed background image -->
+<img alt="Community joining hands together" class="hero-image" src="https://page.gensparksite.com/slides_images/7f26420c31752f60fd506f26e726fb4b.webp"/>
+<!-- Geometric Overlay -->
+<div class="overlay"></div>
+<!-- Decorative accents -->
+<div class="accent-circle"></div>
+<div class="content-wrapper">
+<div class="left-content">
+<!-- Branding -->
+<div class="logo-container">
+<div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center mr-3 shadow-lg">
+<i class="fa-solid fa-leaf text-[#0B5D43] text-xl"></i>
+</div>
+<p class="logo-text">NutriLink</p>
+</div>
+<!-- Main Value Prop -->
+<div class="tagline-box">
+<h1 class="main-title">Bridging Surplus<br/>to Scarcity</h1>
+<p class="sub-tagline">
+                        Connecting surplus food providers to food-insecure households through a community-based redistribution platform.
+                    </p>
+</div>
+<!-- Team & Contact -->
+<div class="team-info">
+<p class="font-bold text-white mb-3 tracking-wide text-sm uppercase opacity-90">Core Team</p>
+<p class="team-member">
+<span class="accent-dot"></span>
+<strong>Kamdeu Yamdjeuson</strong>  — Product Lead
+                    </p>
+<p class="team-member">
+<span class="accent-dot"></span>
+<strong>Lembou Ngueumedje</strong>  — Engineering Lead
+                    </p>
+<div class="contact-info">
+<p><i class="fa-solid fa-user mr-2"></i>Kynm Marshall</p>
+<p><i class="fa-solid fa-envelope mr-2"></i>kynmmarshall@gmail.com</p>
+<p><i class="fa-solid fa-phone mr-2"></i>+237 676 093 910</p>
+</div>
+</div>
+</div>
+<!-- Right side is left open for the visual to shine through -->
+</div>
+</div>
+</body>
+</html>

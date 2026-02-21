@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NutriLink Pitch Deck - Slide 8</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&amp;family=Sora:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+        :root {
+            --color-forest-green: #0B5D43;
+            --color-dark-evergreen: #094734;
+            --color-slate-navy: #0F2A3D;
+            --color-light-mist: #E7EEF2;
+            --color-soft-gray: #F4F6F8;
+            --color-charcoal: #333333;
+            --color-muted-gray: #6B7280;
+            --shadow-soft: 0 10px 40px -10px rgba(0,0,0,0.15);
+            --shadow-sharp: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            font-family: 'Manrope', sans-serif;
+            background-color: var(--color-light-mist);
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 40px 60px;
+            box-sizing: border-box;
+            background-image: radial-gradient(circle at 80% 20%, rgba(11, 93, 67, 0.05) 0%, transparent 40%),
+                              radial-gradient(circle at 20% 80%, rgba(15, 42, 61, 0.05) 0%, transparent 40%);
+        }
+
+        /* Header */
+        .header {
+            text-align: left;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 20;
+        }
+
+        .section-tag {
+            font-family: 'Sora', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--color-forest-green);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            display: inline-block;
+            background: rgba(11, 93, 67, 0.1);
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        .title {
+            font-family: 'Sora', sans-serif;
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--color-slate-navy);
+            margin: 0;
+            line-height: 1.1;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: var(--color-muted-gray);
+            margin-top: 8px;
+            font-weight: 400;
+        }
+
+        /* Mockup Stage */
+        .stage {
+            flex: 1;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 10px;
+            perspective: 1000px;
+        }
+
+        /* Laptop Mockup (Admin) */
+        .laptop-container {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) scale(0.85);
+            z-index: 1;
+            width: 800px;
+            transition: transform 0.4s ease;
+        }
+
+        .laptop-screen {
+            background: #1a1a1a;
+            padding: 12px 12px 0 12px;
+            border-radius: 12px 12px 0 0;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .laptop-display {
+            background-color: white;
+            width: 100%;
+            height: 450px;
+            overflow: hidden;
+            border-radius: 4px 4px 0 0;
+            position: relative;
+        }
+
+        .laptop-display img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+        }
+
+        .laptop-base {
+            height: 24px;
+            background: #e0e0e0;
+            border-radius: 0 0 12px 12px;
+            position: relative;
+        }
+        .laptop-base::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 8px;
+            background: #d4d4d4;
+            border-radius: 0 0 8px 8px;
+        }
+
+        .label-float {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--color-slate-navy);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            z-index: 20;
+            font-family: 'Sora', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .label-admin { top: -15px; right: 20px; }
+
+        /* Phone Mockups */
+        .phones-wrapper {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 40px;
+            margin-top: 60px; /* Push down to overlap laptop bottom */
+            width: 100%;
+        }
+
+        .phone {
+            width: 200px; /* Scaled for slide */
+            height: 400px;
+            background: #111;
+            border-radius: 36px;
+            padding: 10px;
+            box-shadow: var(--shadow-sharp);
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.3s ease;
+            background: linear-gradient(135deg, #444 0%, #000 100%);
+        }
+
+        .phone:hover {
+            transform: translateY(-10px);
+            z-index: 15;
+        }
+
+        .phone-screen {
+            background: white;
+            width: 100%;
+            height: 100%;
+            border-radius: 28px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .phone-screen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .phone-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50%;
+            height: 20px;
+            background: #111;
+            border-radius: 0 0 12px 12px;
+            z-index: 5;
+        }
+
+        .label-phone {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 160px;
+            text-align: center;
+        }
+
+        /* Badges Section */
+        .badges-row {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: auto;
+            position: relative;
+            z-index: 30;
+            padding-top: 20px;
+        }
+
+        .badge-card {
+            background: white;
+            border: 1px solid rgba(11, 93, 67, 0.1);
+            padding: 12px 24px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            min-width: 220px;
+        }
+
+        .badge-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(11, 93, 67, 0.1);
+            color: var(--color-forest-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .badge-content h4 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--color-slate-navy);
+            font-family: 'Sora', sans-serif;
+        }
+
+        .badge-content p {
+            margin: 2px 0 0 0;
+            font-size: 12px;
+            color: var(--color-muted-gray);
+        }
+
+        /* Specific positions for phones to fan out */
+        .phone-left { transform: rotate(-5deg) translateY(10px); }
+        .phone-center { transform: translateY(-10px); z-index: 12; }
+        .phone-right { transform: rotate(5deg) translateY(10px); }
+
+        .phone-left:hover { transform: rotate(-5deg) translateY(0); }
+        .phone-center:hover { transform: translateY(-20px); }
+        .phone-right:hover { transform: rotate(5deg) translateY(0); }
+
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Header -->
+<div class="header">
+<div class="section-tag">Traction &amp; Validation</div>
+<h1 class="title">MVP Ready &amp; Pilot Secured</h1>
+<p class="subtitle">Complete role-based ecosystem built on Flutter, tested in Yaoundé.</p>
+</div>
+<!-- Stage for Mockups -->
+<div class="stage">
+<!-- Laptop (Background) -->
+<div class="laptop-container">
+<div class="label-float label-admin">
+<i class="fa-solid fa-chart-pie" style="color: #0B5D43;"></i> Admin Insights
+                </div>
+<div class="laptop-screen">
+<div class="laptop-display">
+<img alt="Admin Dashboard Analytics" src="images/admin.png"/>
+</div>
+</div>
+<div class="laptop-base"></div>
+</div>
+<!-- Phones (Foreground) -->
+<div class="phones-wrapper">
+<!-- Provider App -->
+<div class="phone phone-left">
+<div class="phone-notch"></div>
+<div class="phone-screen">
+<img alt="Provider Dashboard" src="images/provider.png"/>
+</div>
+<div class="label-float label-phone">
+                        Provider<br/><span style="font-weight:400; font-size:10px; color:#666;">Donation Flow</span>
+</div>
+</div>
+<!-- Beneficiary App -->
+<div class="phone phone-center">
+<div class="phone-notch"></div>
+<div class="phone-screen">
+<img alt="Beneficiary Dashboard" src="images/beneficiary.png"/>
+</div>
+<div class="label-float label-phone">
+                        Beneficiary<br/><span style="font-weight:400; font-size:10px; color:#666;">Food Discovery</span>
+</div>
+</div>
+<!-- Delivery App -->
+<div class="phone phone-right">
+<div class="phone-notch"></div>
+<div class="phone-screen">
+<img alt="Delivery Agent Workflow" src="images/delivery.png"/>
+</div>
+<div class="label-float label-phone">
+                        Delivery Agent<br/><span style="font-weight:400; font-size:10px; color:#666;">Route Optimization</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Badges / Traction Points -->
+<div class="badges-row">
+<div class="badge-card">
+<div class="badge-icon"><i class="fa-brands fa-flutter"></i></div>
+<div class="badge-content">
+<h4>MVP Deployed</h4>
+<p>Cross-platform Flutter Build</p>
+</div>
+</div>
+<div class="badge-card">
+<div class="badge-icon"><i class="fa-solid fa-language"></i></div>
+<div class="badge-content">
+<h4>Bilingual</h4>
+<p>English &amp; French Support</p>
+</div>
+</div>
+<div class="badge-card">
+<div class="badge-icon"><i class="fa-solid fa-file-signature"></i></div>
+<div class="badge-content">
+<h4>Pilot Secured</h4>
+<p>3 LOIs from NGOs</p>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

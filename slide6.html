@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NutriLink Pitch Deck - Slide 6</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&amp;family=Sora:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+        :root {
+            --color-forest-green: #0B5D43;
+            --color-dark-evergreen: #094734;
+            --color-slate-navy: #0F2A3D;
+            --color-light-mist: #E7EEF2;
+            --color-soft-gray: #F4F6F8;
+            --color-charcoal: #333333;
+            --color-muted-gray: #6B7280;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            font-family: 'Manrope', sans-serif;
+            background-color: var(--color-light-mist);
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            background-color: white;
+        }
+        
+        /* Header Section */
+        .header-section {
+            padding: 40px 60px 20px;
+            position: relative;
+            z-index: 10;
+        }
+        .section-badge {
+            display: inline-block;
+            background-color: rgba(11, 93, 67, 0.1);
+            color: var(--color-forest-green);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        .main-headline {
+            font-family: 'Sora', sans-serif;
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--color-slate-navy);
+            margin: 0;
+            line-height: 1.1;
+        }
+
+        /* Content Layout */
+        .content-area {
+            display: flex;
+            flex: 1;
+            padding: 0 60px 40px;
+            position: relative;
+        }
+
+        /* Left: Map Visualization */
+        .map-container {
+            flex: 1.5;
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            margin-right: 40px;
+            background-color: #f0f4f7;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
+        }
+        
+        .map-bg-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.6;
+            filter: grayscale(20%) contrast(110%);
+        }
+
+        /* Map Overlays */
+        .map-marker {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transform: translate(-50%, -50%);
+            z-index: 5;
+        }
+        .marker-dot {
+            width: 20px;
+            height: 20px;
+            background-color: var(--color-forest-green);
+            border: 3px solid white;
+            border-radius: 50%;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        /* Pulse effect for main hub */
+        .marker-dot.pulse::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background-color: rgba(11, 93, 67, 0.3);
+            border-radius: 50%;
+            z-index: -1;
+        }
+        .marker-label {
+            background-color: var(--color-slate-navy);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 8px;
+            white-space: nowrap;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        /* Expansion Arrows */
+        .expansion-arrow {
+            position: absolute;
+            height: 2px;
+            background-color: var(--color-forest-green);
+            transform-origin: left center;
+            opacity: 0.7;
+        }
+        .expansion-arrow::after {
+            content: '';
+            position: absolute;
+            right: -6px;
+            top: -4px;
+            border-left: 8px solid var(--color-forest-green);
+            border-top: 5px solid transparent;
+            border-bottom: 5px solid transparent;
+        }
+
+        /* Right: TAM SAM SOM Visualization */
+        .market-data-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .circles-wrapper {
+            position: relative;
+            width: 380px;
+            height: 380px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .circle-tam {
+            width: 380px;
+            height: 380px;
+            background-color: #E7EEF2; /* Light Mist */
+            border: 2px solid rgba(15, 42, 61, 0.1);
+            z-index: 1;
+            padding-top: 30px;
+        }
+        
+        .circle-sam {
+            width: 240px;
+            height: 240px;
+            background-color: #A3B8C2; /* Muted Blue-Grey */
+            background-color: rgba(15, 42, 61, 0.2);
+            border: 2px solid rgba(15, 42, 61, 0.2);
+            z-index: 2;
+            padding-top: 25px;
+            backdrop-filter: blur(2px);
+        }
+        
+        .circle-som {
+            width: 120px;
+            height: 120px;
+            background-color: var(--color-forest-green);
+            z-index: 3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding-top: 0;
+            box-shadow: 0 10px 20px rgba(11, 93, 67, 0.3);
+        }
+
+        .circle-label {
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+            margin: 0;
+        }
+        .circle-sub {
+            font-family: 'Manrope', sans-serif;
+            font-size: 12px;
+            margin: 2px 0 0 0;
+            opacity: 0.8;
+        }
+
+        .tam-text { color: var(--color-slate-navy); font-size: 16px; }
+        .sam-text { color: var(--color-slate-navy); font-size: 14px; font-weight: 800;}
+        .som-text { color: white; font-size: 20px; }
+        .som-desc { color: rgba(255,255,255,0.9); font-size: 10px; }
+
+        /* Floating Cards for Map */
+        .map-stat {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .map-stat i { color: var(--color-forest-green); }
+        .map-stat span { font-weight: 700; color: var(--color-slate-navy); font-size: 14px; }
+
+        /* Legend */
+        .legend {
+            position: absolute;
+            bottom: 40px;
+            left: 60px;
+            display: flex;
+            gap: 20px;
+            font-size: 12px;
+            color: var(--color-muted-gray);
+        }
+        .legend-item { display: flex; align-items: center; gap: 6px; }
+        .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+        /* Footer Branding */
+        .footer-branding {
+            position: absolute;
+            bottom: 30px;
+            right: 40px;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            opacity: 0.5;
+        }
+        .footer-branding i {
+            color: var(--color-forest-green);
+            margin-right: 8px;
+        }
+        .footer-branding span {
+            font-family: 'Sora', sans-serif;
+            font-weight: 600;
+            color: var(--color-slate-navy);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Header -->
+<div class="header-section">
+<div class="section-badge">Market Opportunity</div>
+<h1 class="main-headline">Scaling from Yaoundé to the Region</h1>
+</div>
+<!-- Main Content -->
+<div class="content-area">
+<!-- Left: Map Visualization -->
+<div class="map-container">
+<!-- Static Map Image Background (Simulated with color for now, ideally an image) -->
+<img alt="Map Background" class="map-bg-image" src="https://page.gensparksite.com/slides_images/e96537f9d3b9263678013b78c8dfd6a5.webp"/>
+<!-- Using a placeholder map image or simulating a map style -->
+<!-- Yaoundé Hub (Center) -->
+<div class="map-marker" style="top: 60%; left: 40%;">
+<div class="marker-dot pulse"></div>
+<div class="marker-label">Yaoundé (HQ)</div>
+</div>
+<!-- Douala Expansion -->
+<div class="map-marker" style="top: 50%; left: 20%;">
+<div class="marker-dot" style="background-color: var(--color-slate-navy); border-color: white;"></div>
+<div class="marker-label">Douala</div>
+</div>
+<!-- Bafoussam Expansion -->
+<div class="map-marker" style="top: 30%; left: 35%;">
+<div class="marker-dot" style="background-color: var(--color-slate-navy); border-color: white;"></div>
+<div class="marker-label">Bafoussam</div>
+</div>
+<!-- Expansion Arrows -->
+<!-- Yaoundé to Douala -->
+<div class="expansion-arrow" style="width: 160px; top: 55%; left: 22%; transform: rotate(-25deg);"></div>
+<!-- Yaoundé to Bafoussam -->
+<div class="expansion-arrow" style="width: 100px; top: 45%; left: 38%; transform: rotate(-80deg);"></div>
+<!-- Map Legend/Stat -->
+<div class="map-stat">
+<i class="fa-solid fa-route"></i>
+<span>Phase 1 Expansion Plan</span>
+</div>
+</div>
+<!-- Right: TAM SAM SOM -->
+<div class="market-data-container">
+<div class="circles-wrapper">
+<!-- TAM -->
+<div class="circle circle-tam">
+<p class="circle-label tam-text">TAM</p>
+<p class="circle-sub" style="font-size: 14px; color: #666;">$12.5B</p>
+<p class="circle-sub" style="font-size: 10px; color: #888;">Global Food Waste Management</p>
+</div>
+<!-- SAM -->
+<div class="circle circle-sam">
+<p class="circle-label sam-text">SAM</p>
+<p class="circle-sub" style="font-size: 14px; color: #0F2A3D;">$450M</p>
+<p class="circle-sub" style="font-size: 10px; color: #0F2A3D;">Central Africa Region</p>
+</div>
+<!-- SOM -->
+<div class="circle circle-som">
+<div style="text-align: center;">
+<p class="circle-label som-text">$15M</p>
+<p class="circle-sub som-desc">SOM (Year 3)</p>
+<p class="circle-sub som-desc" style="opacity: 0.8; margin-top: 4px;">Yaoundé + 2 Cities</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Legend Bottom Left -->
+<div class="legend">
+<div class="legend-item">
+<div class="legend-dot" style="background-color: var(--color-forest-green);"></div>
+<span>Current Operations</span>
+</div>
+<div class="legend-item">
+<div class="legend-dot" style="background-color: var(--color-slate-navy);"></div>
+<span>Q4 Expansion</span>
+</div>
+</div>
+<!-- Footer Branding -->
+<div class="footer-branding">
+<i class="fa-solid fa-leaf"></i>
+<span>NutriLink</span>
+</div>
+</div>
+</body>
+</html>
