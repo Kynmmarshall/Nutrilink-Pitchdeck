@@ -192,7 +192,7 @@
         /* Delivery Agent Support Lane */
         .delivery-support {
             position: absolute;
-            bottom: -20px; /* Adjust based on flow container padding */
+            top: -90px;
             left: 50%;
             transform: translateX(-50%);
             display: flex;
@@ -202,7 +202,7 @@
 
         .delivery-line {
             width: 2px;
-            height: 60px;
+            height: 40px;
             background-color: var(--color-forest-green);
             border-left: 2px dashed var(--color-forest-green);
             opacity: 0.6;
@@ -217,7 +217,7 @@
             align-items: center;
             gap: 12px;
             box-shadow: 0 8px 16px rgba(15, 42, 61, 0.2);
-            margin-top: -5px;
+            margin-bottom: 8px;
         }
 
         .delivery-icon {
@@ -316,11 +316,11 @@
 <span class="step-role" style="color: var(--color-forest-green);">NutriLink Platform</span>
 <!-- Vertical Connection to Delivery -->
 <div class="delivery-support">
-<div class="delivery-line"></div>
 <div class="delivery-node">
 <i class="fa-solid fa-motorcycle delivery-icon"></i>
 <span class="delivery-text">Delivery Agent Support</span>
 </div>
+<div class="delivery-line"></div>
 </div>
 </div>
 <!-- Connector -->
