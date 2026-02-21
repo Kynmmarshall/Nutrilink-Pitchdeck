@@ -4,11 +4,10 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>NutriLink Pitch Deck - Slide 6</title>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&amp;family=Sora:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<title>NutriLink Pitch Deck - Slide 7</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;family=Sora:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com"></script>
-<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
 <style>
         :root {
             --color-forest-green: #0B5D43;
@@ -18,7 +17,9 @@
             --color-soft-gray: #F4F6F8;
             --color-charcoal: #333333;
             --color-muted-gray: #6B7280;
+            --color-white: #FFFFFF;
         }
+
         body {
             margin: 0;
             padding: 0;
@@ -27,22 +28,48 @@
             overflow: hidden;
             font-family: 'Manrope', sans-serif;
             background-color: var(--color-light-mist);
+            color: var(--color-charcoal);
         }
+
         .slide-container {
             width: 1280px;
             height: 720px;
             position: relative;
             display: flex;
             flex-direction: column;
-            background-color: white;
+            background-color: var(--color-light-mist);
+            z-index: 1;
+        }
+
+        /* Background Accents */
+        .bg-accent-1 {
+            position: absolute;
+            top: -150px;
+            right: -100px;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background-color: rgba(11, 93, 67, 0.03);
+            z-index: -1;
         }
         
-        /* Header Section */
-        .header-section {
-            padding: 40px 60px 20px;
-            position: relative;
+        .bg-accent-2 {
+            position: absolute;
+            bottom: -100px;
+            left: -100px;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background-color: rgba(15, 42, 61, 0.03);
+            z-index: -1;
+        }
+
+        /* Header */
+        .header {
+            padding: 50px 80px 20px 80px;
             z-index: 10;
         }
+
         .section-badge {
             display: inline-block;
             background-color: rgba(11, 93, 67, 0.1);
@@ -54,314 +81,273 @@
             font-size: 14px;
             letter-spacing: 1px;
             text-transform: uppercase;
-            margin-bottom: 12px;
+            margin-bottom: 16px;
         }
+
         .main-headline {
             font-family: 'Sora', sans-serif;
             font-size: 42px;
             font-weight: 700;
             color: var(--color-slate-navy);
             margin: 0;
-            line-height: 1.1;
+            line-height: 1.2;
         }
 
-        /* Content Layout */
-        .content-area {
-            display: flex;
+        /* Grid Layout */
+        .cards-container {
             flex: 1;
-            padding: 0 60px 40px;
-            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            padding: 0 80px 40px 80px;
         }
 
-        /* Left: Map Visualization */
-        .map-container {
-            flex: 1.5;
-            position: relative;
+        .revenue-card {
+            flex: 1;
+            background-color: var(--color-white);
             border-radius: 24px;
-            overflow: hidden;
-            margin-right: 40px;
-            background-color: #f0f4f7;
-            box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
-        }
-        
-        .map-bg-image {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            opacity: 0.6;
-            filter: grayscale(20%) contrast(110%);
-        }
-
-        /* Map Overlays */
-        .map-marker {
-            position: absolute;
+            height: 400px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            transform: translate(-50%, -50%);
-            z-index: 5;
-        }
-        .marker-dot {
-            width: 20px;
-            height: 20px;
-            background-color: var(--color-forest-green);
-            border: 3px solid white;
-            border-radius: 50%;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-            position: relative;
-        }
-        /* Pulse effect for main hub */
-        .marker-dot.pulse::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 60px;
-            height: 60px;
-            background-color: rgba(11, 93, 67, 0.3);
-            border-radius: 50%;
-            z-index: -1;
-        }
-        .marker-label {
-            background-color: var(--color-slate-navy);
-            color: white;
-            padding: 4px 10px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: 700;
-            margin-top: 8px;
-            white-space: nowrap;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-        }
-
-        /* Expansion Arrows */
-        .expansion-arrow {
-            position: absolute;
-            height: 2px;
-            background-color: var(--color-forest-green);
-            transform-origin: left center;
-            opacity: 0.7;
-        }
-        .expansion-arrow::after {
-            content: '';
-            position: absolute;
-            right: -6px;
-            top: -4px;
-            border-left: 8px solid var(--color-forest-green);
-            border-top: 5px solid transparent;
-            border-bottom: 5px solid transparent;
-        }
-
-        /* Right: TAM SAM SOM Visualization */
-        .market-data-container {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
             justify-content: center;
-            align-items: center;
-            position: relative;
-        }
-
-        .circles-wrapper {
-            position: relative;
-            width: 420px;
-            height: 420px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .circle {
-            position: absolute;
-            border-radius: 50%;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-start;
-            align-items: center;
             text-align: center;
+            padding: 40px;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(15, 42, 61, 0.08);
             transition: all 0.3s ease;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            overflow: hidden;
         }
 
-        .circle-tam {
-            width: 380px;
-            height: 380px;
-            background-color: #E7EEF2; /* Light Mist */
-            border: 2px solid rgba(15, 42, 61, 0.1);
-            z-index: 1;
-            padding-top: 30px;
+        .revenue-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(11, 93, 67, 0.15);
         }
-        
-        .circle-sam {
-            width: 240px;
-            height: 240px;
-            background-color: #A3B8C2; /* Muted Blue-Grey */
-            background-color: rgba(15, 42, 61, 0.2);
-            border: 2px solid rgba(15, 42, 61, 0.2);
-            z-index: 2;
-            padding-top: 25px;
-            backdrop-filter: blur(2px);
-            transform: translate(30px, 30px);
+
+        /* Card Top Border/Accent */
+        .card-accent {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
         }
-        
-        .circle-som {
+
+        .card-1 .card-accent { background-color: var(--color-forest-green); }
+        .card-2 .card-accent { background-color: var(--color-slate-navy); }
+        .card-3 .card-accent { background-color: #D97706; } /* Amber/Gold for Partnership */
+
+        /* Icon Styles */
+        .icon-wrapper {
             width: 120px;
             height: 120px;
-            background-color: var(--color-forest-green);
-            z-index: 3;
+            border-radius: 50%;
             display: flex;
+            align-items: center;
             justify-content: center;
-            align-items: center;
-            padding-top: 0;
-            box-shadow: 0 10px 20px rgba(11, 93, 67, 0.3);
-            transform: translate(60px, 60px);
+            margin-bottom: 32px;
+            font-size: 48px;
+            position: relative;
         }
 
-        .circle-label {
+        .card-1 .icon-wrapper { 
+            background-color: rgba(11, 93, 67, 0.08); 
+            color: var(--color-forest-green);
+        }
+        
+        .card-2 .icon-wrapper { 
+            background-color: rgba(15, 42, 61, 0.08); 
+            color: var(--color-slate-navy);
+        }
+        
+        .card-3 .icon-wrapper { 
+            background-color: rgba(217, 119, 6, 0.08); 
+            color: #D97706;
+        }
+
+        /* Typography */
+        .card-title {
             font-family: 'Sora', sans-serif;
+            font-size: 24px;
             font-weight: 700;
-            margin: 0;
+            color: var(--color-charcoal);
+            margin-bottom: 12px;
+            line-height: 1.3;
         }
-        .circle-sub {
+
+        .card-desc {
             font-family: 'Manrope', sans-serif;
-            font-size: 12px;
-            margin: 2px 0 0 0;
-            opacity: 0.8;
-        }
-
-        .tam-text { color: var(--color-slate-navy); font-size: 16px; }
-        .sam-text { color: var(--color-slate-navy); font-size: 14px; font-weight: 800;}
-        .som-text { color: white; font-size: 20px; }
-        .som-desc { color: rgba(255,255,255,0.9); font-size: 10px; }
-
-        /* Floating Cards for Map */
-        .map-stat {
-            position: absolute;
-            bottom: 20px;
-            right: 20px;
-            background: white;
-            padding: 10px 15px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            z-index: 10;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .map-stat i { color: var(--color-forest-green); }
-        .map-stat span { font-weight: 700; color: var(--color-slate-navy); font-size: 14px; }
-
-        /* Legend */
-        .legend {
-            position: absolute;
-            bottom: 40px;
-            left: 60px;
-            display: flex;
-            gap: 20px;
-            font-size: 12px;
+            font-size: 16px;
             color: var(--color-muted-gray);
+            line-height: 1.5;
+            max-width: 220px;
         }
-        .legend-item { display: flex; align-items: center; gap: 6px; }
-        .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+        /* Decorative dots behind icons */
+        .dots-pattern {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background-image: radial-gradient(rgba(0,0,0,0.1) 1px, transparent 1px);
+            background-size: 8px 8px;
+            top: 20px;
+            right: 20px;
+            border-radius: 50%;
+            z-index: 0;
+            opacity: 0.5;
+        }
 
         /* Footer Branding */
         .footer-branding {
             position: absolute;
             bottom: 30px;
             right: 40px;
-            z-index: 20;
             display: flex;
             align-items: center;
-            opacity: 0.5;
+            opacity: 0.6;
+            z-index: 20;
         }
+
         .footer-branding i {
             color: var(--color-forest-green);
             margin-right: 8px;
+            font-size: 16px;
         }
+
         .footer-branding span {
             font-family: 'Sora', sans-serif;
             font-weight: 600;
             color: var(--color-slate-navy);
             font-size: 14px;
         }
+        
+        /* Highlight specific visual elements */
+        .highlight-number {
+            font-family: 'Sora', sans-serif;
+            font-weight: 800;
+            font-size: 18px;
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            color: rgba(0,0,0,0.1);
+        }
+
+        .revenue-flow {
+            margin: 10px 80px 10px 80px;
+            background: white;
+            border-radius: 16px;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: 0 10px 24px rgba(15, 42, 61, 0.06);
+            border: 1px solid rgba(15, 42, 61, 0.06);
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: var(--color-slate-navy);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .flow-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(11, 93, 67, 0.1);
+            color: var(--color-forest-green);
+            font-size: 14px;
+        }
+
+        .flow-arrow {
+            color: var(--color-muted-gray);
+            font-size: 14px;
+        }
+
+        .flow-note {
+            margin-left: auto;
+            font-size: 12px;
+            color: var(--color-muted-gray);
+            font-weight: 600;
+        }
+
     </style>
 </head>
 <body>
 <div class="slide-container">
+<!-- Background Decor -->
+<div class="bg-accent-1"></div>
+<div class="bg-accent-2"></div>
 <!-- Header -->
-<div class="header-section">
-<div class="section-badge">Market Opportunity</div>
-<h1 class="main-headline">Scaling from Yaoundé to the Region</h1>
+<div class="header">
+<div class="section-badge">Business Model</div>
+<h1 class="main-headline">Sustainable Revenue Streams</h1>
 </div>
-<!-- Main Content -->
-<div class="content-area">
-<!-- Left: Map Visualization -->
-<div class="map-container">
-<!-- Static Map Image Background (Simulated with color for now, ideally an image) -->
-<img alt="Map Background" class="map-bg-image" src="https://page.gensparksite.com/slides_images/e96537f9d3b9263678013b78c8dfd6a5.webp"/>
-<!-- Using a placeholder map image or simulating a map style -->
-<!-- Yaoundé Hub (Center) -->
-<div class="map-marker" style="top: 60%; left: 40%;">
-<div class="marker-dot pulse"></div>
-<div class="marker-label">Yaoundé (HQ)</div>
+<div class="revenue-flow">
+<div class="flow-step">
+<div class="flow-icon"><i class="fa-solid fa-users"></i></div>
+Providers onboard
 </div>
-<!-- Douala Expansion -->
-<div class="map-marker" style="top: 50%; left: 20%;">
-<div class="marker-dot" style="background-color: var(--color-slate-navy); border-color: white;"></div>
-<div class="marker-label">Douala</div>
+<div class="flow-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+<div class="flow-step">
+<div class="flow-icon"><i class="fa-solid fa-layer-group"></i></div>
+In-app subscription
 </div>
-<!-- Bafoussam Expansion -->
-<div class="map-marker" style="top: 30%; left: 35%;">
-<div class="marker-dot" style="background-color: var(--color-slate-navy); border-color: white;"></div>
-<div class="marker-label">Bafoussam</div>
+<div class="flow-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+<div class="flow-step">
+<div class="flow-icon"><i class="fa-solid fa-motorcycle"></i></div>
+Delivery completed
 </div>
-<!-- Expansion Arrows -->
-<!-- Yaoundé to Douala -->
-<div class="expansion-arrow" style="width: 160px; top: 55%; left: 22%; transform: rotate(-25deg);"></div>
-<!-- Yaoundé to Bafoussam -->
-<div class="expansion-arrow" style="width: 100px; top: 45%; left: 38%; transform: rotate(-80deg);"></div>
-<!-- Map Legend/Stat -->
-<div class="map-stat">
-<i class="fa-solid fa-route"></i>
-<span>Phase 1 Expansion Plan</span>
+<div class="flow-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+<div class="flow-step">
+<div class="flow-icon"><i class="fa-solid fa-handshake-simple"></i></div>
+Impact sponsorship
 </div>
+<div class="flow-note">Revenue captured in-app</div>
 </div>
-<!-- Right: TAM SAM SOM -->
-<div class="market-data-container">
-<div class="circles-wrapper">
-<!-- TAM -->
-<div class="circle circle-tam">
-<p class="circle-label tam-text">TAM</p>
-<p class="circle-sub" style="font-size: 14px; color: #666;">$12.5B</p>
-<p class="circle-sub" style="font-size: 10px; color: #888;">Global Food Waste Management</p>
+<!-- Cards Grid -->
+<div class="cards-container">
+<!-- Stream 1: Subscriptions -->
+<div class="revenue-card card-1">
+<div class="card-accent"></div>
+<div class="highlight-number">01</div>
+<div class="icon-wrapper">
+<div class="dots-pattern"></div>
+<i class="fa-solid fa-layer-group" style="position: relative; z-index: 1;"></i>
 </div>
-<!-- SAM -->
-<div class="circle circle-sam">
-<p class="circle-label sam-text">SAM</p>
-<p class="circle-sub" style="font-size: 14px; color: #0F2A3D;">$450M</p>
-<p class="circle-sub" style="font-size: 10px; color: #0F2A3D;">Central Africa Region</p>
+<h3 class="card-title">Tiered<br/>Subscriptions</h3>
+<p class="card-desc">Premium analytics &amp; badges for large food providers.</p>
 </div>
-<!-- SOM -->
-<div class="circle circle-som">
-<div style="text-align: center;">
-<p class="circle-label som-text">$15M</p>
-<p class="circle-sub som-desc">SOM (Year 3)</p>
-<p class="circle-sub som-desc" style="opacity: 0.8; margin-top: 4px;">Yaoundé + 2 Cities</p>
+<!-- Stream 2: Delivery Fees -->
+<div class="revenue-card card-2">
+<div class="card-accent"></div>
+<div class="highlight-number">02</div>
+<div class="icon-wrapper">
+<div class="dots-pattern"></div>
+<i class="fa-solid fa-motorcycle" style="position: relative; z-index: 1;"></i>
 </div>
+<h3 class="card-title">Delivery<br/>Commission</h3>
+<p class="card-desc">Small transaction fee per successful redistribution trip.</p>
 </div>
+<!-- Stream 3: Partnerships -->
+<div class="revenue-card card-3">
+<div class="card-accent"></div>
+<div class="highlight-number">03</div>
+<div class="icon-wrapper">
+<div class="dots-pattern"></div>
+<i class="fa-solid fa-handshake-simple" style="position: relative; z-index: 1;"></i>
 </div>
-</div>
-</div>
-<!-- Legend Bottom Left -->
-<div class="legend">
-<div class="legend-item">
-<div class="legend-dot" style="background-color: var(--color-forest-green);"></div>
-<span>Current Operations</span>
-</div>
-<div class="legend-item">
-<div class="legend-dot" style="background-color: var(--color-slate-navy);"></div>
-<span>Q4 Expansion</span>
+<h3 class="card-title">CSR<br/>Partnerships</h3>
+<p class="card-desc">Corporate sponsorship packages for impact visibility.</p>
 </div>
 </div>
 <!-- Footer Branding -->
